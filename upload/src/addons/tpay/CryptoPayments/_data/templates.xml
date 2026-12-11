@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+  <template type="admin" title="payment_profile_ncp_coinbase_commerce" version_id="1000070" version_string="1.0.0"><![CDATA[<xf:textboxrow name="options[api_key]" value="{$profile.options.api_key}"
+	label="{{ phrase('ncp_cc_api_key') }}"
+	explain="{{ phrase('ncp_cc_api_key_explain', {'boardUrl': $xf.options.boardUrl}) }}"/>
+
+<xf:textboxrow name="options[webhook_secret]" value="{$profile.options.webhook_secret}"
+	label="{{ phrase('ncp_cc_webhook_secret') }}"
+	explain="{{ phrase('ncp_cc_webhook_secret_explain', { 'boardUrl': $xf.options.boardUrl, 'url': 'payment_callback.php?_xfProvider=ncp_coinbase_commerce' }) }}"/>]]></template>
+  <template type="admin" title="payment_profile_ncp_coinpayments" version_id="10070" version_string="0.1.0"><![CDATA[<xf:textboxrow name="options[merchant_id]" value="{$profile.options.merchant_id}"
+               label="{{ phrase('ncp_cpnet_merchant_id') }}"
+               explain="{{ phrase('ncp_cpnet_merchant_id_explain') }}"/>
+
+<xf:textboxrow name="options[ipn_secret]" value="{$profile.options.ipn_secret}"
+               label="{{ phrase('ncp_cpnet_ipn_secret') }}"
+               explain="{{ phrase('ncp_cpnet_ipn_secret_explain') }}"/>
+
+<xf:textboxrow name="options[receive_currencies]" value="{$profile.options.receive_currencies}"
+               label="{{ phrase('ncp_cpnet_receive_currencies') }}"
+               explain="{{ phrase('ncp_cpnet_receive_currencies_explain') }}"/>]]></template>
+  <template type="public" title="ncp_payment_initiate_cbcommerce" version_id="10070" version_string="0.1.0"><![CDATA[<xf:css src="payment_initiate.less" />
+<xf:js src="xf/payment.js" min="1" />
+
+<xf:title>{{ phrase('enter_payment_details') }}</xf:title>
+
+<div class="blocks">
+	<xf:form action="{{ link('purchase/process', null, {'request_key': $purchaseRequest.request_key}) }}" class="block block--paymentInitiate">
+		<div class="block-container">
+			<div class="block-body">
+				<xf:inforow id="card-errors-container" rowclass="u-hidden">
+					<div class="block-rowMessage block-rowMessage--error block-rowMessage--iconic u-hidden" id="card-errors"></div>
+				</xf:inforow>
+
+				<hr class="formRowSep" />
+				
+				<iframe src="{{ $paymentUrl }}"></iframe>
+
+				<xf:formrow label="" rowtype="button">
+					<xf:button type="submit" icon="payment">
+						{{ phrase('pay_x', {'cost': $purchase.cost|currency($purchase.currency)}) }}
+					</xf:button>
+				</xf:formrow>
+			</div>
+		</div>
+	</xf:form>
+</div>]]></template>
+  <template type="public" title="ncp_payment_initiate_coinpayments" version_id="20070" version_string="0.2.0"><![CDATA[<xf:css src="payment_initiate.less"/>
+<xf:js src="xf/payment.js" min="1"/>
+
+<xf:title>{{ phrase('ncp_cpnet_checkout_via_gateway') }}</xf:title>
+
+<div class="blocks">
+    <form action="https://www.coinpayments.net/index.php" method="post" class="block block--paymentInitiate">
+        <div class="block-container">
+            <div class="block-body">
+                <input type="hidden" name="cmd" value="_pay">
+                <input type="hidden" name="reset" value="1">
+                <input type="hidden" name="merchant" value="{{ $merchantId }}">
+                <input type="hidden" name="currency" value="{{ $purchase->currency }}">
+                <input type="hidden" name="amountf" value="{{ $purchase->cost }}">
+                <input type="hidden" name="custom" value="{{ $purchaseRequest->request_key }}">
+                <input type="hidden" name="item_name" value="{{ $purchase->title }}">
+                <input type="hidden" name="allow_currencies" value="{{ $allowedCurrencies }}">
+                <input type="hidden" name="allow_amount" value="0">
+                <input type="hidden" name="want_shipping" value="0">
+                <input type="hidden" name="success_url" value="{{ $purchase->returnUrl }}">
+                <input type="hidden" name="cancel_url" value="{{ $purchase->cancelUrl }}">
+                <input type="hidden" name="allow_extra" value="0">
+                <input type="image" src="https://www.coinpayments.net/images/pub/buynow-med.png" alt="Buy Now with CoinPayments.net">
+            </div>
+        </div>
+    </form>
+</div>]]></template>
+</templates>

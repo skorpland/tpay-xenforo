@@ -1,0 +1,16 @@
+{
+  "legacy_addon_id": "",
+  "title": "[n] TPay Integration",
+  "description": "Accept cryptocurrencies on Xenforo with TPay",
+  "version_id": 1000270,
+  "version_string": "1.0.2",
+  "dev": "tpay",
+  "dev_url": "https://tpay.io",
+  "faq_url": "",
+  "support_url": "https://support.21t.cc",
+  "extra_urls": {
+    "Documentation": "https://21t.cc"
+  },
+  "require": [],
+  "icon": "logo.png"
+}
